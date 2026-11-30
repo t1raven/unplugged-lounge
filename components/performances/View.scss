@@ -20,6 +20,10 @@
     background: var(--background-sec-color);
     overflow: hidden;
     flex: 1;
+
+    &:last-of-type {
+      padding-bottom: calc(60px + var(--header-height));
+    }
   }
 
   .performance-detail-kv {
@@ -195,6 +199,10 @@
   .performance-artists {
     padding: fluid(60px, 100px) 0;
     border-top: 1px solid var(--border-color);
+
+    &:last-of-type {
+      padding-bottom: calc(60px + var(--header-height));
+    }
   }
 
   .artist-list {
