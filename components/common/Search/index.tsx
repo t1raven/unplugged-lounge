@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { getDateParts } from '@/utils/date';
 import { Loading } from '@/components/ui/Skeleton';
@@ -29,21 +29,25 @@ type SearchResult = {
 
 export default function SearchModal({ open, onClose }: Props) {
   const [keyword, setKeyword] = useState('');
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [debouncedKeyword, setDebouncedKeyword] = useState('');
+  const [searchItems, setSearchItems] = useState<SearchResult[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-    const query = keyword.trim();
+    if (!open) return;
 
-    if (!query) return;
+    const timer = window.setTimeout(() => setDebouncedKeyword(keyword), 500);
+    return () => window.clearTimeout(timer);
+  }, [keyword, open]);
+
+  useEffect(() => {
+    if (!open || searchItems !== null) return;
 
     const controller = new AbortController();
 
-    const timer = setTimeout(async () => {
-      setLoading(true);
-
+    async function loadSearchItems() {
       try {
-        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`, {
+        const response = await fetch('/api/search', {
           signal: controller.signal,
         });
 
@@ -54,25 +58,34 @@ export default function SearchModal({ open, onClose }: Props) {
         const data: SearchResult[] = await response.json();
 
         if (!controller.signal.aborted) {
-          setResults(data);
+          setSearchItems(data);
+          setLoadError(false);
         }
       } catch (error) {
         if (!controller.signal.aborted) {
           console.error(error);
-          setResults([]);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
+          setLoadError(true);
         }
       }
-    }, 200);
+    }
+
+    void loadSearchItems();
 
     return () => {
-      clearTimeout(timer);
       controller.abort();
     };
-  }, [keyword]);
+  }, [open, searchItems]);
+
+  const results = useMemo(() => {
+    const query = debouncedKeyword.trim().toLocaleLowerCase();
+    if (!query || !searchItems) return [];
+
+    return searchItems.filter(
+      (item) =>
+        item.title?.toLocaleLowerCase().includes(query) ||
+        item.artists?.some((artist) => artist.name?.toLocaleLowerCase().includes(query)),
+    );
+  }, [debouncedKeyword, searchItems]);
 
   const pathname = usePathname();
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -80,7 +93,7 @@ export default function SearchModal({ open, onClose }: Props) {
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setKeyword('');
-    setResults([]);
+    setDebouncedKeyword('');
   }
 
   useEffect(() => {
@@ -95,8 +108,8 @@ export default function SearchModal({ open, onClose }: Props) {
 
     if (!open) {
       setKeyword('');
-      setResults([]);
-      setLoading(false);
+      setDebouncedKeyword('');
+      setLoadError(false);
     }
   }
 
@@ -112,9 +125,13 @@ export default function SearchModal({ open, onClose }: Props) {
       <div className="search-results">
         {!keyword.trim() ? (
           <div className="search-results-status">검색어를 입력하세요.</div>
-        ) : loading ? (
+        ) : loadError ? (
           <div className="search-results-status">
-            <Loading loading={loading} />
+            검색 데이터를 불러오지 못했습니다. 다시 열어주세요.
+          </div>
+        ) : searchItems === null || debouncedKeyword !== keyword ? (
+          <div className="search-results-status">
+            <Loading loading />
             검색 중...
           </div>
         ) : results.length > 0 ? (

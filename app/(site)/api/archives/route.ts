@@ -10,10 +10,7 @@ export async function GET(request: NextRequest) {
   const category = searchParams.get('category') || '';
   const search = searchParams.get('search')?.trim() || '';
 
-  const page = Math.max(
-    Number(searchParams.get('page')) || 1,
-    1
-  );
+  const page = Math.max(Number(searchParams.get('page')) || 1, 1);
 
   const start = (page - 1) * PAGE_SIZE;
   const end = start + PAGE_SIZE;
@@ -59,19 +56,23 @@ export async function GET(request: NextRequest) {
     }
   `;
 
-  const items = await client.fetch(
-    listQuery,
-    {
-      category,
-      search,
-      start,
-      end,
-    }
-  );
-
-  return NextResponse.json({
-    items,
-    hasMore: items.length === PAGE_SIZE,
-    page,
+  const items = await client.fetch(listQuery, {
+    category,
+    search,
+    start,
+    end,
   });
+
+  return NextResponse.json(
+    {
+      items,
+      hasMore: items.length === PAGE_SIZE,
+      page,
+    },
+    {
+      headers: {
+        'Cache-Control': search ? 'no-store' : 'public, max-age=0, s-maxage=60',
+      },
+    },
+  );
 }
