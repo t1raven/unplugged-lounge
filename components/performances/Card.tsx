@@ -65,7 +65,7 @@ export default function PerformanceCard({ performance, type }: Props) {
   );
 
   return slug ? (
-    <Link href={`/performances/${slug}`} className="performance-card">
+    <Link href={`/performances/${slug}`} prefetch={false} className="performance-card">
       {content}
     </Link>
   ) : (

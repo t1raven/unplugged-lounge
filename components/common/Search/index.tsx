@@ -145,6 +145,7 @@ export default function SearchModal({ open, onClose }: Props) {
                       ? `/performances/${item.slug}`
                       : `/artists/${item.slug}`
                   }
+                  prefetch={false}
                 >
                   <div className="search-results-text">
                     <span className="search-results-tit">
