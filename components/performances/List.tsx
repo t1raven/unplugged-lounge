@@ -38,12 +38,14 @@ export default function PerformanceList({ performances }: Props) {
   const isPreviousMonthDisabled = currentDate.getTime() <= currentMonthStart;
 
   const handlePreviousMonth = () => {
-    setCurrentDate((date) => {
+    /* setCurrentDate((date) => {
       const previousMonth = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() - 1, 1));
 
       // 현재 달보다 이전 달로 이동하지 않음
       return previousMonth.getTime() < currentMonthStart ? date : previousMonth;
-    });
+    }); */
+
+    setCurrentDate((date) => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() - 1, 1)));
   };
 
   const handleNextMonth = () => {
