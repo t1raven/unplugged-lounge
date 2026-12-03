@@ -256,6 +256,7 @@ export default function PerformanceViewPage({ performance }: Props) {
 
                   <Link
                     href={`/artists/${artist.slug?.current}`}
+                    prefetch={false}
                     scroll={false}
                     className="artist-link"
                   >

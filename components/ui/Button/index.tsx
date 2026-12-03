@@ -108,6 +108,7 @@ export function Button({
       <Link
         id={id}
         href={href}
+        prefetch={false}
         className={classes}
         style={customStyles}
         ref={ref as React.Ref<HTMLAnchorElement>}
