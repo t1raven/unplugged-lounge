@@ -1,4 +1,5 @@
 import { client } from '@/sanity/lib/client';
+import { cache } from 'react';
 import type { SiteSettings } from '@/types/siteSettings';
 
 const query = `
@@ -36,7 +37,7 @@ const query = `
     }
   `;
 
-export async function getSiteSettings(): Promise<SiteSettings | null> {
+export const getSiteSettings = cache(async (): Promise<SiteSettings | null> => {
   const data = client.fetch<SiteSettings | null>(
     query,
     {},
@@ -49,4 +50,4 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
   );
 
   return data;
-}
+});
