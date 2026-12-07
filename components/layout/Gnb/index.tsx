@@ -347,7 +347,7 @@ export default function Gnb() {
         </button>
         <ul>
           <li className={pathname === '/' ? 'active' : ''}>
-            <Link href="/" title="홈">
+            <Link href="/" title="홈" prefetch={false}>
               <span className="icon material-symbols-rounded" translate="no">
                 home
               </span>
@@ -355,7 +355,7 @@ export default function Gnb() {
             </Link>
           </li>
           <li className={pathname.startsWith('/cafe') ? 'active' : ''}>
-            <Link href="/cafe" title="카페">
+            <Link href="/cafe" title="카페" prefetch={false}>
               <span className="icon material-symbols-rounded" translate="no">
                 local_cafe
               </span>
@@ -363,7 +363,7 @@ export default function Gnb() {
             </Link>
           </li>
           <li className={pathname.startsWith('/performances') ? 'active' : ''}>
-            <Link href="/performances" title="공연예매">
+            <Link href="/performances" title="공연예매" prefetch={false}>
               <span className="icon material-symbols-rounded" translate="no">
                 confirmation_number
               </span>
@@ -371,7 +371,7 @@ export default function Gnb() {
             </Link>
           </li>
           <li className={pathname.startsWith('/rental') ? 'active' : ''}>
-            <Link href="/rental" title="공연·대관신청">
+            <Link href="/rental" title="공연·대관신청" prefetch={false}>
               <span className="icon material-symbols-rounded" translate="no">
                 edit_calendar
               </span>
@@ -379,7 +379,7 @@ export default function Gnb() {
             </Link>
           </li>
           <li className={pathname.startsWith('/goods') ? 'active' : ''}>
-            <Link href="/goods" title="굿즈·앨범">
+            <Link href="/goods" title="굿즈·앨범" prefetch={false}>
               <span className="goods_icon">
                 <span className="icon material-symbols-rounded" translate="no">
                   local_mall
@@ -390,7 +390,7 @@ export default function Gnb() {
             </Link>
           </li>
           <li className={pathname.startsWith('/archives') ? 'active' : ''}>
-            <Link href="/archives" title="아카이브">
+            <Link href="/archives" title="아카이브" prefetch={false}>
               <span className="icon material-symbols-rounded" translate="no">
                 photo_library
               </span>

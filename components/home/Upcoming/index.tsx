@@ -146,7 +146,7 @@ export default function Upcoming({ performances }: UpcomingProps) {
     <section ref={rootRef} className="upcoming">
       <div className="upcoming__inner">
         <div className="upcoming__header">
-          <Link className="title" href="/performances">
+          <Link className="title" href="/performances" prefetch={false}>
             UPCOMING <br className="mo-view" />
             PERFORMANCE
             <span className="material-symbols-rounded icon">arrow_forward_ios</span>

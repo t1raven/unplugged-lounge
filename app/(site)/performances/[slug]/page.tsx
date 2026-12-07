@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { client } from '@/sanity/lib/client';
 import { urlFor } from '@/sanity/lib/image';
+import { cache } from 'react';
 
 import { getSiteSettings } from '@/lib/siteSettings';
 import { formatDateTime } from '@/utils/date';
@@ -60,13 +61,17 @@ interface Props {
   }>;
 }
 
-export const revalidate = 0;
+export const revalidate = 60;
 
-async function getPerformance(slug: string): Promise<Performance | null> {
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
+
+const getPerformance = cache(async (slug: string): Promise<Performance | null> => {
   return client.fetch<Performance | null>(performanceQuery, {
     slug: decodeURIComponent(slug),
   });
-}
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
