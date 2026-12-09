@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { client } from '@/sanity/lib/client';
+import { cache } from 'react';
 
 import { getSiteSettings } from '@/lib/siteSettings';
 import { urlFor } from '@/sanity/lib/image';
@@ -44,10 +45,20 @@ interface Props {
   }>;
 }
 
+export const revalidate = 60;
+
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
+
+const getArtist = cache((slug: string) =>
+  client.fetch(artistQuery, { slug: decodeURIComponent(slug) }),
+);
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const artist = await getArtist(slug);
   const siteSettings = await getSiteSettings();
-  const artist = await client.fetch(artistQuery, { slug: decodeURIComponent(slug) });
 
   if (!artist) {
     return {
@@ -83,8 +94,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArtistViewPage({ params }: Props) {
   const { slug } = await params;
-
-  const artist = await client.fetch(artistQuery, { slug: decodeURIComponent(slug) });
+  const artist = await getArtist(slug);
 
   if (!artist) {
     notFound();

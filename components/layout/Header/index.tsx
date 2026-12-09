@@ -127,7 +127,7 @@ export default function Header() {
             </div>
           )}
           <div className="logo">
-            <Link href="/">
+            <Link href="/" prefetch={false}>
               <Image
                 src={theme === 'dark' ? loageImageWh : loageImageBk}
                 priority

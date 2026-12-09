@@ -160,7 +160,7 @@ export default function PerformanceViewPage({ performance }: Props) {
                       </i>
                     </Link>
                   ) : (
-                    performance.place?.name
+                    <p style={{ color: 'var(--primary-color)' }}>{performance.place?.name}</p>
                   )}
                   <p>{performance.place?.address}</p>
                 </strong>
@@ -256,6 +256,7 @@ export default function PerformanceViewPage({ performance }: Props) {
 
                   <Link
                     href={`/artists/${artist.slug?.current}`}
+                    prefetch={false}
                     scroll={false}
                     className="artist-link"
                   >

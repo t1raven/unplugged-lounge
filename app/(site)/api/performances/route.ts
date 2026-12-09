@@ -57,9 +57,14 @@ export async function GET(request: NextRequest) {
     end,
   });
 
-  return NextResponse.json({
-    items,
-    hasMore: items.length === PAGE_SIZE,
-    page,
-  });
+  return NextResponse.json(
+    {
+      items,
+      hasMore: items.length === PAGE_SIZE,
+      page,
+    },
+    type === 'past'
+      ? { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=60' } }
+      : undefined,
+  );
 }

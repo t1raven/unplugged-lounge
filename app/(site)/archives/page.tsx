@@ -52,7 +52,7 @@ const listQuery = `
   }
 `;
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export default async function ArchivesPage() {
   const categories = await client.fetch<Category[]>(categoryQuery);
