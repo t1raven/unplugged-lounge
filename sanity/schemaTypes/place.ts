@@ -1,11 +1,19 @@
 import { defineField, defineType } from 'sanity';
+import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list';
 
 export const place = defineType({
   name: 'place',
   title: '공연 장소',
   type: 'document',
 
+  orderings: [orderRankOrdering],
+
   fields: [
+    orderRankField({
+      type: 'place',
+      newItemPosition: 'before',
+    }),
+
     defineField({
       name: 'name',
       title: '장소명',
@@ -36,6 +44,13 @@ export const place = defineType({
       name: 'googleMap',
       title: '구글 지도 URL',
       type: 'url',
+    }),
+
+    defineField({
+      name: 'visible',
+      title: '목록 노출',
+      type: 'boolean',
+      initialValue: true,
     }),
 
     defineField({
@@ -71,6 +86,12 @@ export const place = defineType({
   preview: {
     select: {
       title: 'name',
+      visible: 'visible',
+    },
+    prepare({ title, visible }) {
+      return {
+        title: title + (visible ? '' : ' (숨김)'),
+      };
     },
   },
 });

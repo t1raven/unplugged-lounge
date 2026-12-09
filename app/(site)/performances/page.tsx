@@ -12,6 +12,7 @@ const performancesQuery = `
   *[
     _type == "performance"
     && defined(date)
+    && date >= $today
     && isPrivate == false
   ]
   | order(date asc)
@@ -36,6 +37,18 @@ const performancesQuery = `
   }
 `;
 
+const placeQuery = `
+  *[
+    _type == "place"
+    && visible == true
+  ]
+  | order(orderRank) {
+    _id,
+    name,
+    'color': color.hex,
+  }
+`;
+
 async function getPerformances() {
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Seoul',
@@ -51,6 +64,7 @@ export const revalidate = 60;
 
 export default async function PerformancesListPage() {
   const performances = await getPerformances();
+  const places = await client.fetch(placeQuery);
 
   return (
     <main id="site-body">
@@ -59,7 +73,7 @@ export default async function PerformancesListPage() {
         title="공연 예매"
         description="언플러그드에서 펼쳐지는 <br/>다양한 라이브 공연을 만나보세요."
       />
-      <PerformanceList performances={performances} />
+      <PerformanceList performances={performances} places={places} />
     </main>
   );
 }

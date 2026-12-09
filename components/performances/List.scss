@@ -49,6 +49,32 @@
   }
 
   // ==================================================
+  // Place List
+  // ==================================================
+  .place-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    list-style: none;
+    margin-bottom: 1.8rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+
+      span {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  // ==================================================
   // Performance List
   // ==================================================
 

@@ -1,5 +1,6 @@
 import type { MenuFactory } from '../types';
 import { API_VERSION } from '../types';
+import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list';
 import { CalendarIcon } from '@sanity/icons/Calendar';
 import { MarkerIcon } from '@sanity/icons/Marker';
 import { StarIcon } from '@sanity/icons/Star';
@@ -155,8 +156,15 @@ export const createPerformanceMenu: MenuFactory = (S, context) => {
         ]);
     });
 };
-export const createPlaceMenu: MenuFactory = (S) => {
-  return S.documentTypeListItem('place').title('공연 장소').icon(MarkerIcon);
+export const createPlaceMenu: MenuFactory = (S, context) => {
+  //return S.documentTypeListItem('place').title('공연 장소').icon(MarkerIcon);
+  return orderableDocumentListDeskItem({
+    type: 'place',
+    title: '공연 장소',
+    icon: MarkerIcon,
+    S,
+    context,
+  });
 };
 export const createArtistMenu: MenuFactory = (S) => {
   return S.documentTypeListItem('artist').title('아티스트').icon(StarIcon);

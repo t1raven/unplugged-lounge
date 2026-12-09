@@ -11,18 +11,20 @@ import DatePicker from './DatePicker';
 import PerformanceCard from './Card';
 
 import type { Performance } from '@/types/performance';
+import type { Place } from '@/types/place';
 
 import './List.scss';
 import { Button } from '../ui/Button';
 
 interface Props {
   performances: Performance[];
+  places: Place[];
 }
 
 const UPCOMING_LIMIT = 12;
 const PAST_PAGE_SIZE = 12;
 
-export default function PerformanceList({ performances }: Props) {
+export default function PerformanceList({ performances, places }: Props) {
   const todayKey = formatDate(new Date());
 
   // 달력의 날짜는 한국 날짜를 담은 UTC 값으로 관리합니다.
@@ -255,7 +257,7 @@ export default function PerformanceList({ performances }: Props) {
   }, [pastPerformances]);
 
   useFadeUpEffect(
-    '.date-picker-header, .date-picker, .selected-date-performance, .upcoming-performances .performance-list-header, .upcoming-performances .performance-card',
+    '.date-picker-header, .date-picker, .selected-date-performance, .upcoming-performances .performance-list-header, .upcoming-performances .performance-card, .place-list',
   );
 
   return (
@@ -288,6 +290,15 @@ export default function PerformanceList({ performances }: Props) {
           </div>
         </div>
 
+        <ul className="place-list">
+          {places.map((place) => (
+            <li key={place._id}>
+              <span style={{ backgroundColor: place.color }}></span>
+              {place.name}
+            </li>
+          ))}
+        </ul>
+
         <div className="date-picker-container">
           <DatePicker
             currentDate={currentDate}
@@ -296,6 +307,7 @@ export default function PerformanceList({ performances }: Props) {
             onSelectDate={setSelectedDateKey}
             performancesByDate={performancesByDate}
           />
+
           {/* ==================================================
               Selected Date
           ================================================== */}
