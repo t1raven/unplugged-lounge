@@ -138,19 +138,19 @@ export default function PerformanceViewPage({ performance }: Props) {
             <h1>{performance.title}</h1>
 
             <div className="performance-meta">
-              <div className="meta-item">
-                <span>공연 일시</span>
+              <dl className="meta-item">
+                <dt>공연 일시</dt>
 
-                <strong>
+                <dd>
                   <em>{formatDDay(performance.date)}</em>
                   <p>{formatDateTime(performance.date)}</p>
-                </strong>
-              </div>
+                </dd>
+              </dl>
 
-              <div className="meta-item">
-                <span>공연 장소</span>
+              <dl className="meta-item">
+                <dt>공연 장소</dt>
 
-                <strong>
+                <dd>
                   {mapUrl ? (
                     <Link href={mapUrl} target="_blank">
                       {performance.place?.name}
@@ -163,58 +163,58 @@ export default function PerformanceViewPage({ performance }: Props) {
                     <p style={{ color: 'var(--primary-color)' }}>{performance.place?.name}</p>
                   )}
                   <p>{performance.place?.address}</p>
-                </strong>
-              </div>
+                </dd>
+              </dl>
 
               {performance.price1 != null && performance.price1 > 0 && (
-                <div
+                <dl
                   className="meta-item"
                   style={{ gridColumn: !performance.price2 ? '1/3' : 'auto' }}
                 >
-                  <span>사전 예매</span>
-                  <strong>
-                    {performance.price1?.toLocaleString('ko-KR')}원
+                  <dt>사전 예매</dt>
+                  <dd>
+                    <p>{performance.price1?.toLocaleString('ko-KR')}원</p>
                     {performance.price1Option && (
                       <small className="opt">({performance.price1Option})</small>
                     )}
-                  </strong>
-                </div>
+                  </dd>
+                </dl>
               )}
 
               {performance.price2 != null && performance.price2 > 0 && (
-                <div
+                <dl
                   className="meta-item"
                   style={{ gridColumn: !performance.price1 ? '1/3' : 'auto' }}
                 >
-                  <span>현장 예매</span>
-                  <strong>
-                    {performance.price2?.toLocaleString('ko-KR')}원
+                  <dt>현장 예매</dt>
+                  <dd>
+                    <p>{performance.price2?.toLocaleString('ko-KR')}원</p>
                     {performance.price2Option && (
                       <small className="opt">({performance.price2Option})</small>
                     )}
-                  </strong>
-                </div>
+                  </dd>
+                </dl>
               )}
 
-              <div className="meta-item">
-                <span>입장 방식</span>
+              <dl className="meta-item">
+                <dt>입장 방식</dt>
 
-                <strong>
+                <dd>
                   {performance.admissionType
                     ? (admissionTypeNames[performance.admissionType] ?? performance.admissionType)
                     : '-'}
-                </strong>
-              </div>
+                </dd>
+              </dl>
 
-              <div className="meta-item">
-                <span>관람 방식</span>
+              <dl className="meta-item">
+                <dt>관람 방식</dt>
 
-                <strong>
+                <dd>
                   {performance.viewingType
                     ? (viewingTypeNames[performance.viewingType] ?? performance.viewingType)
                     : '-'}
-                </strong>
-              </div>
+                </dd>
+              </dl>
             </div>
           </div>
         </div>
@@ -253,6 +253,8 @@ export default function PerformanceViewPage({ performance }: Props) {
                       </Link>
                     )}
                   </div>
+
+                  <div className="artist-overlay"></div>
 
                   <Link
                     href={`/artists/${artist.slug?.current}`}
