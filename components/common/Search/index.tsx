@@ -21,6 +21,7 @@ type SearchResult = {
   _id: string;
   _type: 'performance' | 'artist';
   title: string;
+  keyword: string;
   date?: string;
   artists?: {
     _id: string;
@@ -120,6 +121,7 @@ export default function SearchModal({ open, onClose }: Props) {
       result_type: result._type,
       result_id: result._id,
       result_name: result.title,
+      result_keyword: result.keyword,
     });
   }
 
@@ -156,7 +158,12 @@ export default function SearchModal({ open, onClose }: Props) {
                       : `/artists/${item.slug}`
                   }
                   onClick={() =>
-                    trackSearchClick({ _id: item._id, _type: item._type, title: item.title })
+                    trackSearchClick({
+                      _id: item._id,
+                      _type: item._type,
+                      title: item.title,
+                      keyword: keyword,
+                    })
                   }
                   prefetch={false}
                 >
