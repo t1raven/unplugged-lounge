@@ -4,7 +4,7 @@ export default function WebsiteJsonLd() {
     '@type': 'WebSite',
     '@id': 'https://www.unplugged-lounge.com/#website',
     name: '언플러그드 라운지',
-    alternateName: ['언플러그드', '언플러그드 라운지', 'UNPLUGGED', 'UNPLUGGED LOUNGE'],
+    alternateName: ['언플러그드', '언플러그드 라운지', '언플라', 'UNPLUGGED', 'UNPLUGGED LOUNGE'],
     url: 'https://www.unplugged-lounge.com/',
     inLanguage: 'ko-KR',
   };
