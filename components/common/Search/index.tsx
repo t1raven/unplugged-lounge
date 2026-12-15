@@ -8,6 +8,8 @@ import Link from 'next/link';
 
 import Modal from '@/components/ui/Modal';
 
+import { trackEvent } from '@/lib/analytics';
+
 import './style.scss';
 
 interface Props {
@@ -19,6 +21,7 @@ type SearchResult = {
   _id: string;
   _type: 'performance' | 'artist';
   title: string;
+  keyword: string;
   date?: string;
   artists?: {
     _id: string;
@@ -113,6 +116,15 @@ export default function SearchModal({ open, onClose }: Props) {
     }
   }
 
+  function trackSearchClick(result: SearchResult) {
+    trackEvent('site_search_click', {
+      result_type: result._type,
+      result_id: result._id,
+      result_name: result.title,
+      result_keyword: result.keyword,
+    });
+  }
+
   return (
     <Modal
       className="search-modal"
@@ -144,6 +156,14 @@ export default function SearchModal({ open, onClose }: Props) {
                     item._type === 'performance'
                       ? `/performances/${item.slug}`
                       : `/artists/${item.slug}`
+                  }
+                  onClick={() =>
+                    trackSearchClick({
+                      _id: item._id,
+                      _type: item._type,
+                      title: item.title,
+                      keyword: keyword,
+                    })
                   }
                   prefetch={false}
                 >
