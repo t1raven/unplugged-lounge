@@ -5,6 +5,7 @@ import ScrollPath from '@/components/home/ScrollPath';
 import Hero from '@/components/home/Hero';
 import Upcoming from '@/components/home/Upcoming';
 import About from '@/components/home/About';
+import Series from '@/components/home/Series';
 import Location from '@/components/home/Location';
 import { getSiteSettings } from '@/lib/siteSettings';
 
@@ -89,6 +90,7 @@ export default async function Home() {
           <Hero data={home.hero} />
           <Upcoming performances={performances} />
           <About data={home.about} />
+          <Series />
           <Location data={siteInfo?.general ?? {}} />
         </ScrollPath>
       </main>
